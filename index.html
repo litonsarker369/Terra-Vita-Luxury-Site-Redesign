@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Vita USA | Premium Cooking Oils & Specialty Pantry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1a3d2e;
+            --secondary-green: #2a5a42;
+            --copper: #b87333;
+            --copper-light: #c9894a;
+            --gold: #c9a962;
+            --ivory: #faf9f7;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #4a4a4a;
+            --border: #e8e4df;
+            --shadow: 0 4px 30px rgba(26, 61, 46, 0.08);
+            --shadow-hover: 0 12px 40px rgba(26, 61, 46, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--ivory);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-size: 48px;
+            color: var(--primary-green);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--copper);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            color: var(--text-gray);
+            font-size: 20px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav.scrolled .logo {
+            color: var(--primary-green);
+        }
+
+        .logo span {
+            color: var(--copper);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--primary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--copper);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled .mobile-toggle span {
+            background: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--primary-green);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 61, 46, 0.85) 0%, rgba(26, 61, 46, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            color: var(--white);
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--copper);
+        }
+
+        .hero-text {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 550px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 18px 40px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary {
+            background: var(--copper);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(184, 115, 51, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--copper-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(184, 115, 51, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--copper);
+            color: var(--copper);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: -100px;
+            bottom: -50px;
+            width: 600px;
+            height: 600px;
+            opacity: 0.15;
+        }
+
+        .hero-image svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Categories Section */
+        .categories {
+            background: var(--white);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-overlay {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(26, 61, 46, 0.3), rgba(26, 61, 46, 0.75));
+            z-index: 1;
+            transition: background 0.4s ease;
+        }
+
+        .category-card:hover .category-overlay {
+            background: linear-gradient(to bottom, rgba(26, 61, 46, 0.5), rgba(26, 61, 46, 0.9));
+        }
+
+        .category-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            z-index: 0;
+        }
+
+        .category-card:hover .category-bg {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            right: 30px;
+            z-index: 2;
+        }
+
+        .category-card h3 {
+            font-size: 26px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .category-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover .category-icon {
+            border-color: var(--copper);
+            background: var(--copper);
+        }
+
+        /* Featured Products */
+        .products {
+            background: var(--ivory);
+        }
+
+        .products-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 15px 30px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary-green);
+            border-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--copper);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f6f3 0%, #ebe7e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image svg {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-image svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.6;
+        }
+
+        .product-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--copper);
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 22px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .product-sizes {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .product-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-green);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .product-link:hover {
+            color: var(--copper);
+        }
+
+        .product-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Brand Story */
+        .story {
+            background: var(--primary-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .story-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+        }
+
+        .story-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 61, 46, 0.92) 0%, rgba(26, 61, 46, 0.85) 100%);
+            z-index: 1;
+        }
+
+        .story::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(184, 115, 51, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .story .section-subtitle {
+            text-align: left;
+        }
+
+        .story .section-title {
+            text-align: left;
+            color: var(--white);
+            font-size: 52px;
+            margin-bottom: 30px;
+        }
+
+        .story-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .story-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .story-feature {
+            display: flex;
+            gap: 15px;
+        }
+
+        .story-feature-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--copper);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .story-feature-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--copper);
+        }
+
+        .story-feature h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .story-feature p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .story-image {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+
+        .story-image-main {
+            width: 400px;
+            height: 500px;
+            background: linear-gradient(145deg, #2a5a42 0%, #1a3d2e 100%);
+            border: 2px solid var(--copper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-image-main svg {
+            width: 150px;
+            height: 150px;
+            opacity: 0.4;
+        }
+
+        .story-image-accent {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 250px;
+            height: 300px;
+            background: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-image-accent svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.5;
+        }
+
+        /* Wholesale Section */
+        .wholesale {
+            background: var(--ivory);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wholesale-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .wholesale-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.1;
+        }
+
+        .wholesale-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--ivory);
+            z-index: 1;
+        }
+
+        .wholesale-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wholesale-content h2 {
+            font-size: 42px;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+        }
+
+        .wholesale-content p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .wholesale-features {
+            list-style: none;
+        }
+
+        .wholesale-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .wholesale-features li::before {
+            content: '✓';
+            color: var(--copper);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .wholesale-form {
+            background: var(--white);
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            font-size: 28px;
+            color: var(--primary-green);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--border);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            transition: border-color 0.3s ease;
+            background: var(--ivory);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--copper);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Quality Section */
+        .quality {
+            background: var(--white);
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .quality-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--ivory);
+            transition: all 0.4s ease;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .quality-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 2px solid var(--copper);
+        }
+
+        .quality-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quality-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--copper);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .quality-icon svg {
+            width: 36px;
+            height: 36px;
+            color: var(--copper);
+        }
+
+        .quality-card h3 {
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .quality-card p {
+            font-size: 16px;
+            color: var(--text-gray);
+        }
+
+        /* About Page Section */
+        .about {
+            background: var(--ivory);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .about-image svg {
+            width: 200px;
+            height: 200px;
+            opacity: 0.3;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: -30px;
+            bottom: -30px;
+            border: 2px solid var(--copper);
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 48px;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        /* Contact Page */
+        .contact {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h2 {
+            font-size: 42px;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+        }
+
+        .contact-info > p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--copper);
+        }
+
+        .contact-details h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-green);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            max-width: 300px;
+        }
+
+        .footer h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--copper);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--copper);
+            border-color: var(--copper);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Product Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--white);
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--ivory);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-green);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--copper);
+            color: var(--white);
+        }
+
+        .modal-image {
+            background: linear-gradient(135deg, #f8f6f3 0%, #ebe7e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .modal-image svg {
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-image svg {
+            width: 150px;
+            height: 150px;
+            opacity: 0.5;
+        }
+
+        .modal-content {
+            padding: 50px;
+        }
+
+        .modal-category {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--copper);
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+        }
+
+        .modal-specs {
+            margin-bottom: 30px;
+        }
+
+        .modal-specs h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-list span:first-child {
+            color: var(--text-gray);
+        }
+
+        .spec-list span:last-child {
+            color: var(--primary-green);
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: 38px;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .story-grid,
+            .wholesale-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .story-image {
+                height: 400px;
+            }
+
+            .quality-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 100px 40px;
+                gap: 30px;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--primary-green) !important;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                height: 280px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-tabs {
+                gap: 5px;
+            }
+
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 11px;
+            }
+
+            .story-features {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wholesale-form {
+                padding: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#" class="logo"><img src="https://terravitaoils.com/wp-content/uploads/2024/05/sss-removebg-preview.png" alt="Terra Vita" style="height:40px;"></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#wholesale">Wholesale</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="assets/olive-oil-1412361_1280.jpg" alt="Premium Oils" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-label">Premium Quality Since 1987</p>
+                <h1>Artisan Oils &<br><span>Fine Pantry</span> Ingredients</h1>
+                <p class="hero-text">Sourcing the world's finest cooking oils, specialty sugars, and premium pantry staples for discerning chefs and quality-conscious families.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Explore Products</a>
+                    <a href="#wholesale" class="btn btn-outline">Wholesale Inquiries</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="80" stroke="#c9a962" stroke-width="1" stroke-dasharray="4 4"/>
+                <circle cx="100" cy="100" r="60" stroke="#c9a962" stroke-width="1"/>
+                <path d="M100 20 L100 180 M20 100 L180 100" stroke="#c9a962" stroke-width="1"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <p class="section-subtitle">Our Collection</p>
+            <h2 class="section-title">Product Categories</h2>
+            <p class="section-description">Discover our curated selection of premium ingredients, each sourced from the world's finest producers.</p>
+            
+            <div class="categories-grid">
+                <div class="category-card fade-in">
+                    <img src="assets/olive-oil-1412361_1280.jpg" alt="Cooking Oils" class="category-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+                    <div class="category-overlay"></div>
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div class="category-content">
+                        <h3>Cooking Oils</h3>
+                        <p>6 Products</p>
+                    </div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="assets/corn_PNG5293-min-600x527.png" alt="Premium Sugars" class="category-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+                    <div class="category-overlay"></div>
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <div class="category-content">
+                        <h3>Premium Sugars</h3>
+                        <p>5 Products</p>
+                    </div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="assets/R-2-min.png" alt="Grains & Staples" class="category-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+                    <div class="category-overlay"></div>
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div class="category-content">
+                        <h3>Grains & Staples</h3>
+                        <p>5 Products</p>
+                    </div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="assets/R.jpg" alt="Fresh Produce" class="category-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+                    <div class="category-overlay"></div>
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="category-content">
+                        <h3>Fresh Produce</h3>
+                        <p>5 Products</p>
+                    </div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="assets/R-1-1.png" alt="Foodservice" class="category-bg" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+                    <div class="category-overlay"></div>
+                    <div class="category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <div class="category-content">
+                        <h3>Foodservice</h3>
+                        <p>5 Products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section products" id="products">
+        <div class="container">
+            <p class="section-subtitle">Featured Selection</p>
+            <h2 class="section-title">Our Products</h2>
+            <p class="section-description">Each product is carefully selected for exceptional quality, flavor, and purity.</p>
+
+            <div class="products-tabs">
+                <button class="tab-btn active" data-category="oils">Cooking Oils</button>
+                <button class="tab-btn" data-category="sugars">Premium Sugars</button>
+                <button class="tab-btn" data-category="grains">Grains & Staples</button>
+                <button class="tab-btn" data-category="produce">Fresh Produce</button>
+                <button class="tab-btn" data-category="foodservice">Foodservice</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="section story" id="about">
+        <div class="story-bg">
+            <img src="assets/R-2-min.png" alt="Premium Ingredients" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="story-overlay"></div>
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <p class="section-subtitle">Our Heritage</p>
+                    <h2 class="section-title">The Terra Vita Story</h2>
+                    <p class="story-text">Since 1987, Terra Vita has been dedicated to sourcing the world's finest culinary ingredients. What started as a small family import business has grown into a trusted partner for top restaurants, specialty grocers, and quality-conscious home cooks across America.</p>
+                    <p class="story-text">We believe that exceptional ingredients transform ordinary meals into extraordinary experiences. Every product in our collection is selected for its superior quality, authentic origin, and sustainable production methods.</p>
+                    
+                    <div class="story-features">
+                        <div class="story-feature">
+                            <div class="story-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Quality First</h4>
+                                <p>Rigorous sourcing standards</p>
+                            </div>
+                        </div>
+                        <div class="story-feature">
+                            <div class="story-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Global Sourcing</h4>
+                                <p>Direct from producers</p>
+                            </div>
+                        </div>
+                        <div class="story-feature">
+                            <div class="story-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Sustainable</h4>
+                                <p>Environmentally conscious</p>
+                            </div>
+                        </div>
+                        <div class="story-feature">
+                            <div class="story-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Family Owned</h4>
+                                <p>Generations of expertise</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="story-image-main">
+                        <svg viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 10 C30 10 20 30 20 50 C20 70 35 90 50 90 C65 90 80 70 80 50 C80 30 70 10 50 10 Z M50 25 C62 25 70 38 70 50 C70 65 60 78 50 78 C40 78 30 65 30 50 C30 38 38 25 50 25 Z"/>
+                        </svg>
+                    </div>
+                    <div class="story-image-accent">
+                        <svg viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="20" y="20" width="60" height="60" rx="5"/>
+                            <line x1="30" y1="35" x2="70" y2="35" stroke="currentColor" stroke-width="3"/>
+                            <line x1="30" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="3"/>
+                            <line x1="30" y1="65" x2="55" y2="65" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Section -->
+    <section class="section quality">
+        <div class="container">
+            <p class="section-subtitle">Why Choose Us</p>
+            <h2 class="section-title">Our Commitment</h2>
+            <p class="section-description">We're dedicated to delivering excellence in every bottle, bag, and box.</p>
+
+            <div class="quality-grid">
+                <div class="quality-card fade-in">
+                    <div class="quality-img">
+                        <img src="assets/Logo_SQF-600x600.png" alt="Certified Quality">
+                    </div>
+                    <div class="quality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Certified Quality</h3>
+                    <p>All products meet or exceed FDA and USDA standards for purity and safety.</p>
+                </div>
+                <div class="quality-card fade-in">
+                    <div class="quality-img">
+                        <img src="assets/OIP.jpg" alt="Freshness Guaranteed">
+                    </div>
+                    <div class="quality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Freshness Guaranteed</h3>
+                    <p>Small batch sourcing ensures peak freshness and flavor in every order.</p>
+                </div>
+                <div class="quality-card fade-in">
+                    <div class="quality-img">
+                        <img src="assets/R.jpg" alt="Traceable Origins">
+                    </div>
+                    <div class="quality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Traceable Origins</h3>
+                    <p>Full transparency from farm to table with detailed sourcing information.</p>
+                </div>
+                <div class="quality-card fade-in">
+                    <div class="quality-img">
+                        <img src="assets/R-1.png" alt="Reliable Delivery">
+                    </div>
+                    <div class="quality-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"/>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>Reliable Delivery</h3>
+                    <p>Fast, temperature-controlled shipping to maintain product integrity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale Section -->
+    <section class="section wholesale" id="wholesale">
+        <div class="wholesale-bg">
+            <img src="assets/R-1.png" alt="Wholesale" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="wholesale-overlay"></div>
+        <div class="container">
+            <div class="wholesale-grid">
+                <div class="wholesale-content">
+                    <p class="section-subtitle">Restaurant & Retail</p>
+                    <h2>Wholesale Partners</h2>
+                    <p>Partner with Terra Vita for consistent, premium ingredients that elevate your culinary offerings. We serve restaurants, hotels, catering companies, and specialty retailers nationwide.</p>
+                    
+                    <ul class="wholesale-features">
+                        <li>Volume pricing for restaurants and retailers</li>
+                        <li>Dedicated account management</li>
+                        <li>Flexible delivery schedules</li>
+                        <li>Custom product sourcing available</li>
+                        <li>Net-30 payment terms for qualified accounts</li>
+                        <li>Sample program for new products</li>
+                    </ul>
+                </div>
+                <div class="wholesale-form">
+                    <h3 class="form-title">Request Wholesale Information</h3>
+                    <form id="wholesaleForm">
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" placeholder="Your business name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Name</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Business Type</label>
+                            <select required>
+                                <option value="">Select business type</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="retail">Specialty Retailer</option>
+                                <option value="hotel">Hotel/Hospitality</option>
+                                <option value="catering">Catering Company</option>
+                                <option value="distributor">Distributor</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Tell us about your business and what products you're interested in..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p class="section-subtitle">Get In Touch</p>
+                    <h2>Contact Us</h2>
+                    <p>We'd love to hear from you. Whether you have a question about our products, pricing, or anything else, our team is ready to help.</p>
+                    
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Headquarters</h4>
+                                <p>1234 Premium Way<br>San Francisco, CA 94102</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>(415) 555-0123</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@terravitausa.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="wholesale-form">
+                    <h3 class="form-title">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="What is this about?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo"><img src="https://terravitaoils.com/wp-content/uploads/2024/05/sss-removebg-preview.png" alt="Terra Vita" style="height:40px;"></a>
+                    <p>Sourcing the world's finest cooking oils, specialty sugars, and premium pantry staples since 1987.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#wholesale">Wholesale</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products">Cooking Oils</a></li>
+                        <li><a href="#products">Premium Sugars</a></li>
+                        <li><a href="#products">Grains & Staples</a></li>
+                        <li><a href="#products">Fresh Produce</a></li>
+                        <li><a href="#products">Foodservice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Terra Vita USA. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">in</a>
+                    <a href="#" aria-label="LinkedIn">Li</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-image" id="modalImage"></div>
+            <div class="modal-content">
+                <p class="modal-category" id="modalCategory">Category</p>
+                <h2 class="modal-title" id="modalTitle">Product Name</h2>
+                <p class="modal-description" id="modalDescription">Product description goes here.</p>
+                <div class="modal-specs">
+                    <h4>Specifications</h4>
+                    <ul class="spec-list" id="modalSpecs">
+                        <!-- Dynamic specs -->
+                    </ul>
+                </div>
+                <a href="#wholesale" class="btn btn-primary" onclick="closeModal()">Request Quote</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = {
+            oils: [
+                { name: "Extra Virgin Olive Oil", sizes: "500ml, 1L, 3L", description: "Cold-pressed from select Mediterranean olives, this premium EVOO delivers exceptional flavor and aroma.", specs: ["Origin", "Italy & Spain", "Acidity", "<0.4%", "Process", "Cold Pressed", "Harvest", "Early Season"] },
+                { name: "Avocado Oil", sizes: "375ml, 750ml", description: "Pure, unrefined avocado oil with a high smoke point, perfect for high-heat cooking.", specs: ["Origin", "Mexico", "Smoke Point", "271°C", "Process", "Cold Extracted", "Fat Content", "100% Pure"] },
+                { name: "White Truffle Oil", sizes: "100ml, 250ml", description: "Infused with premium Italian white truffles for an elegant gourmet touch.", specs: ["Origin", "Italy", "Infusion", "Natural", "Shelf Life", "18 Months", "Use", "Finishing"] },
+                { name: "Grapeseed Oil", sizes: "1L, 3L", description: "Light, neutral oil ideal for sautéing and baking, rich in antioxidants.", specs: ["Origin", "France", "Smoke Point", "216°C", "Process", "Cold Pressed", "Application", "Multi-purpose"] },
+                { name: "Toasted Sesame Oil", sizes: "250ml, 500ml", description: "Aromatic Asian-style sesame oil perfect for stir-fries and marinades.", specs: ["Origin", "Japan", "Process", "Toasted", "Flavor", "Rich, Nutty", "Application", "Asian Cuisine"] },
+                { name: "Avocado Oil Spray", sizes: "150ml", description: "Convenient spray format for easy, even coating during cooking.", specs: ["Origin", "Mexico", "Format", "Aerosol Spray", "Uses", "Cooking, Baking"] }
+            ],
+            sugars: [
+                { name: "Organic Coconut Sugar", sizes: "500g, 1kg", description: "Natural sweetener with a low glycemic index and rich caramel flavor.", specs: ["Origin", "Indonesia", "Certification", "USDA Organic", "GI", "35 (Low)", "Process", "Palm Sap"] },
+                { name: "Raw Cane Sugar", sizes: "1kg, 2kg", description: "Unrefined cane sugar with natural molasses notes and golden color.", specs: ["Origin", "Mauritius", "Type", "Raw, Unrefined", "Crystal", "Large, Golden", "Process", "Mechanical"] },
+                { name: "Maple Syrup Grade A", sizes: "250ml, 500ml", description: "Pure Vermont maple syrup, rich in antioxidants and natural minerals.", specs: ["Origin", "Vermont, USA", "Grade", "Grade A Dark", "Grade", "Robust Taste", "Certification", "100% Pure"] },
+                { name: "Vanilla Bean Sugar", sizes: "200g, 400g", description: "Premium sugar infused with real Madagascar vanilla beans.", specs: ["Origin", "Madagascar", "Infusion", "Vanilla Beans", "Use", "Baking, Beverages", "Shelf Life", "24 Months"] },
+                { name: "Demerara Sugar", sizes: "1kg, 2.5kg", description: "Large crystal sugar with a subtle molasses flavor, ideal for topping.", specs: ["Origin", "Mauritius", "Crystal", "Large, Crunchy", "Moisture", "Natural", "Uses", "Beverages, Baking"] }
+            ],
+            grains: [
+                { name: "Arborio Rice", sizes: "1kg, 5kg", description: "Premium Italian rice perfect for creamy risottos and rice pudding.", specs: ["Origin", "Italy", "Type", "Arborio", "Starch", "High Amylopectin", "Cooking", "Short Grain"] },
+                { name: "Organic Quinoa", sizes: "500g, 1kg", description: "Pre-rinsed organic quinoa, a complete protein for health-conscious cooking.", specs: ["Origin", "Bolivia", "Certification", "USDA Organic", "Protein", "14%", "Preparation", "Pre-rinsed"] },
+                { name: "Aged Balsamic Vinegar", sizes: "250ml, 500ml", description: "Traditional Modena balsamic vinegar aged 12 years in oak barrels.", specs: ["Origin", "Modena, Italy", "Age", "12 Years", "Barrels", "Oak", "Density", "Thick, Syrupy"] },
+                { name: "Wild Rice Blend", sizes: "500g, 1kg", description: "Premium wild rice mixed with aromatic basmati and jasmine.", specs: ["Origin", "USA & India", "Blend", "Wild, Basmati, Jasmine", "Cooking", "Separate Grains", "Use", "Pilafs, Sides"] },
+                { name: "Mediterranean Sea Salt", sizes: "250g, 500g", description: "Hand-harvested sea salt from the Mediterranean, rich in minerals.", specs: ["Origin", "Mediterranean", "Type", "Sea Salt", "Processing", "Solar Evaporated", "Texture", "Flaky, Crisp"] }
+            ],
+            produce: [
+                { name: "Organic Hass Avocados", sizes: "24ct, 48ct", description: "Premium organic Hass avocados, perfectly ripened for restaurants and retailers.", specs: ["Origin", "California, Mexico", "Certification", "USDA Organic", "Ripeness", "Ready to Ripen", "Storage", "Room Temp"] },
+                { name: "Heirloom Tomatoes", sizes: "10lb case", description: "Colorful heirloom tomato variety, perfect for salads and garnishes.", specs: ["Origin", "California", "Variety", "Mixed Heirloom", "Season", "Summer", "Quality", "Extra Fancy"] },
+                { name: "Fresh Black Truffles", sizes: "50g, 100g", description: "Premium Italian black truffles, wild-foraged and freshly harvested.", specs: ["Origin", "Umbria, Italy", "Type", "Black Winter Truffle", "Season", "Nov-March", "Storage", "Refrigerated"] },
+                { name: "Organic Microgreens", sizes: "4oz, 8oz box", description: "Nutrient-dense microgreens, perfect for garnishing and salads.", specs: ["Origin", "USA", "Variety", "Mixed Blend", "Certification", "Organic", "Shelf Life", "5-7 Days"] },
+                { name: "Fresh Herb Bundle", sizes: "Seasonal", description: "Fresh herb selection including basil, rosemary, thyme, and more.", specs: ["Origin", "Local Farms", "Variety", "Seasonal Mix", "Quality", "Fresh Cut", "Storage", "Refrigerated"] }
+            ],
+            foodservice: [
+                { name: "Bulk Olive Oil", sizes: "3L, 5L, 10L", description: "High-volume packaging for restaurants and commercial kitchens.", specs: ["Format", "Tin/Jerrycan", "Volume", "3-10 Liters", "Use", "Commercial", "Quality", "Premium Extra Virgin"] },
+                { name: "Restaurant Vinegar", sizes: "5L", description: "Bulk balsamic vinegar for professional kitchens and food service.", specs: ["Format", "5L Jug", "Type", "Balsamic", "Use", "Food Service", "Application", "Cooking, Dressings"] },
+                { name: "Industrial Sugar Bags", sizes: "25kg", description: "Bulk sugar for food manufacturing and large-scale production.", specs: ["Format", "25kg Bag", "Type", "Cane Sugar", "Use", "Industrial", "Grade", "Food Service"] },
+                { name: "Chef's Selection Bundle", sizes: "10 unit case", description: "Curated selection of premium oils and ingredients for chef sampling.", specs: ["Contents", "Mixed Oils", "Format", "Case of 10", "Ideal For", "Chef Sampling", "Retail", "Yes"] },
+                { name: "Specialty Oil Sampler", sizes: "12 bottles", description: "Assortment of premium oils for retail display or tasting events.", specs: ["Contents", "6-12 Varieties", "Format", "Gift Box", "Ideal For", "Tastings, Gifts", "Retail Ready", "Yes"] }
+            ]
+        };
+
+        // Product Images
+        const productImages = {
+            oils: [
+                "assets/Olive_Pure_Oil-transformed-min-300x264.png",
+                "assets/corn_PNG5293-min-600x527.png",
+                "assets/Grapeseed_Oil-transformed-min-300x264.png",
+                "assets/Grapeseed_Oil-transformed-min-300x264.png",
+                "assets/Pro-Fry-Optimum-t-transformed-min-300x264-1.png",
+                "assets/corn_PNG5293-min-600x527.png"
+            ],
+            sugars: [
+                "assets/corn_PNG5293-min-600x527.png",
+                "assets/corn_PNG5293-min-600x527.png",
+                "assets/Olive_Pure_Oil-transformed-min-300x264.png",
+                "assets/Grapeseed_Oil-transformed-min-300x264.png",
+                "assets/corn_PNG5293-min-600x527.png"
+            ],
+            grains: [
+                "assets/R-2-min.png",
+                "assets/R-2-min.png",
+                "assets/corn_PNG5293-min-600x527.png",
+                "assets/R-2-min.png",
+                "assets/R-2-min.png"
+            ],
+            produce: [
+                "assets/R.jpg",
+                "assets/R.jpg",
+                "assets/R-1-1.png",
+                "assets/R.jpg",
+                "assets/R.jpg"
+            ],
+            foodservice: [
+                "assets/Olive_Pure_Oil-transformed-min-300x264.png",
+                "assets/corn_PNG5293-min-600x527.png",
+                "assets/R-1.png",
+                "assets/Grapeseed_Oil-transformed-min-300x264.png",
+                "assets/Olive_Pure_Oil-transformed-min-300x264.png"
+            ]
+        };
+
+        // Render Products
+        function renderProducts(category = 'oils') {
+            const grid = document.getElementById('productsGrid');
+            const productList = products[category];
+            const imgList = productImages[category];
+            
+            grid.innerHTML = productList.map((product, index) => `
+                <div class="product-card fade-in" onclick="openProductModal('${category}', ${index})">
+                    <div class="product-image">
+                        <img src="${imgList[index]}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;padding:20px;">
+                    </div>
+                    <p class="product-label">${category === 'oils' ? 'Cooking Oil' : category === 'sugars' ? 'Premium Sugar' : category === 'grains' ? 'Grain & Staple' : category === 'produce' ? 'Fresh Produce' : 'Foodservice'}</p>
+                    <h3>${product.name}</h3>
+                    <p>${product.description.substring(0, 80)}...</p>
+                    <p class="product-sizes">Sizes: ${product.sizes}</p>
+                    <a href="#" class="product-link">View Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            `).join('');
+
+            // Re-trigger animations
+            setTimeout(() => {
+                document.querySelectorAll('.product-card').forEach(card => {
+                    card.classList.add('visible');
+                });
+            }, 100);
+        }
+
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        // Modal functionality
+        function openProductModal(category, index) {
+            const product = products[category][index];
+            const modal = document.getElementById('productModal');
+            
+            document.getElementById('modalCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalDescription').textContent = product.description;
+            document.getElementById('modalImage').innerHTML = `<img src="${productImages[category][index]}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;padding:30px;">`;
+            
+            const specsHtml = product.specs.map((spec, i) => {
+                if (i % 2 === 0) {
+                    return `<li><span>${spec}</span><span>${product.specs[i+1]}</span></li>`;
+                }
+                return '';
+            }).join('');
+            
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        // Modal functionality
+        function openProductModal(category, index) {
+            const product = products[category][index];
+            const modal = document.getElementById('productModal');
+            
+            document.getElementById('modalCategory').textContent = category.charAt(0).toUpperCase() + category.slice(1);
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalDescription').textContent = product.description;
+            document.getElementById('modalImage').innerHTML = productSVGs[category][index];
+            
+            const specsHtml = product.specs.map((spec, i) => {
+                if (i % 2 === 0) {
+                    return `<li><span>${spec}</span><span>${product.specs[i+1]}</span></li>`;
+                }
+                return '';
+            }).join('');
+            
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('productModal')) {
+                closeModal();
+            }
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Form submissions
+        document.getElementById('wholesaleForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your wholesale inquiry! We will contact you within 24-48 hours.');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
